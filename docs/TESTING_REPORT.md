@@ -1,5 +1,17 @@
 # Testing report
 
+## Production deployment (first attempt)
+| Check | Result |
+|---|---|
+| https://livestream-wheat-five.vercel.app `/`, `/download`, `/privacy`, `/terms` | Load (HTTP 200) |
+| `/api/health`, `/api/streams` | **Fail (HTTP 500): no database connected yet** |
+| Registration, login, streaming, comments in production | **Not tested** |
+| APK download link | **Fails (HTTP 404): no GitHub release yet** |
+| Release APK and AAB | Built; APK signature verified as the release key, not the debug key |
+| Signed APK on the Android emulator | Installs and launches; the emulator has no internet, so it shows the offline screen |
+
+The emulator results below are from the earlier build against a local server.
+
 ## Summary
 | Area | Result |
 |---|---|
@@ -7,7 +19,7 @@
 | Backend integration tests | 16 of 16 pass |
 | Flutter analysis | No issues (SDK Material deprecation notices suppressed) |
 | Flutter tests | 13 pass, 1 skipped (screenshot rendering) |
-| Android release APK / AAB | Build succeeds; debug-signed, placeholder server address |
+| Android release APK / AAB | See production deployment above |
 | End-to-end run on an Android emulator | Main flows pass, see below |
 | Testing on real Android devices | **Not done** |
 
