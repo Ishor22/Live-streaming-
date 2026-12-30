@@ -1,0 +1,13 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+  errors:
+    # Flutter is moving Material into the material_ui package. The SDK copy still
+    # works; migrate once plugins have moved too.
+    deprecated_member_use: ignore
+
+formatter:
+  page_width: 120

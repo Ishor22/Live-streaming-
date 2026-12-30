@@ -1,0 +1,8 @@
+.env*
+!.env.example
+*.jks
+*.keystore
+key.properties
+google-services.json
+*service-account*.json
+dist/
