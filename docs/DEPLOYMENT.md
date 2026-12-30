@@ -33,8 +33,8 @@ Create a Resend account, verify your sending domain, set `RESEND_API_KEY` and
 `EMAIL_FROM`.
 
 ## 6. Android release
-1. **Choose the application ID now.** `app.livestream.livestream` is a placeholder
-   and cannot be changed after the first Play upload. Use a domain you own.
+1. The application ID is `io.github.ishor22.livestream`. It cannot be changed after
+   the first Play upload.
 2. Create an upload key and keep it and its passwords backed up:
    ```bash
    keytool -genkeypair -v -keystore upload-keystore.jks -alias upload \
@@ -53,3 +53,14 @@ Create a Resend account, verify your sending domain, set `RESEND_API_KEY` and
 - Decide who reviews reports, and how quickly.
 - New personal developer accounts must run a closed test before production.
 - `docs/play-store-icon-512.png` is a starting point for the store icon.
+
+## 8. Releases and the download page
+- `/download` on the backend shows the newest GitHub release. `LiveStream.apk` must
+  be attached to it under exactly that name.
+- `.github/workflows/release.yml` builds and attaches the APK and AAB when a `v*` tag
+  is pushed. Add the repository secrets `ANDROID_KEYSTORE_BASE64`,
+  `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`
+  (`base64 -w0 upload-keystore.jks` gives the first). Optionally set the repository
+  variable `API_BASE_URL`.
+- Before tagging, raise `version` in `app/pubspec.yaml`, including the number after `+`.
+- Vercel runs database migrations during each production build (`vercel-build`).

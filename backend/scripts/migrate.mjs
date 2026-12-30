@@ -3,7 +3,14 @@ import { readdir, readFile } from 'node:fs/promises';
 import pg from 'pg';
 
 const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
-if (!url) throw new Error('DATABASE_URL is not set');
+if (!url) {
+  // Lets the first deployment (web pages only) build before a database is connected.
+  if (process.argv.includes('--if-configured')) {
+    console.warn('DATABASE_URL is not set: skipping migrations');
+    process.exit(0);
+  }
+  throw new Error('DATABASE_URL is not set');
+}
 const client = new pg.Client({ connectionString: url });
 await client.connect();
 try {

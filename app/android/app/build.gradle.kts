@@ -13,7 +13,7 @@ val keyProperties = Properties().apply {
 }
 
 android {
-    namespace = "app.livestream.livestream"
+    namespace = "io.github.ishor22.livestream"
     // permission_handler needs API 37 to compile; targetSdk still follows Flutter.
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
@@ -24,8 +24,8 @@ android {
     }
 
     defaultConfig {
-        // Permanent once published on Google Play: change it before the first upload.
-        applicationId = "app.livestream.livestream"
+        // Permanent once published on Google Play.
+        applicationId = "io.github.ishor22.livestream"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

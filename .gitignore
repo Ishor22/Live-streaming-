@@ -6,3 +6,4 @@ key.properties
 google-services.json
 *service-account*.json
 dist/
+signing/

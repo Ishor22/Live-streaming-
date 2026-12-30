@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "migrate": "node scripts/migrate.mjs",
     "create-admin": "node scripts/create-admin.mjs",
-    "test": "vitest run"
+    "test": "vitest run",
+    "vercel-build": "node scripts/migrate.mjs --if-configured && next build"
   },
   "engines": {
     "node": ">=22"

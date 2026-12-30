@@ -1,4 +1,4 @@
-package app.livestream.livestream
+package io.github.ishor22.livestream
 
 import io.flutter.embedding.android.FlutterActivity
 
