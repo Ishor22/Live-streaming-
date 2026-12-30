@@ -27,6 +27,16 @@ class LiveRoom extends ChangeNotifier {
 
   String get _hostPrefix => 'host:';
 
+  static const _wait = Duration(seconds: 25);
+  static const _timeouts = Timeouts(
+    connection: _wait,
+    debounce: Duration(milliseconds: 20),
+    publish: _wait,
+    subscribe: _wait,
+    peerConnection: _wait,
+    iceRestart: _wait,
+  );
+
   RemoteParticipant? get hostParticipant {
     for (final p in room.remoteParticipants.values) {
       if (p.identity.startsWith(_hostPrefix)) return p;
@@ -67,7 +77,8 @@ class LiveRoom extends ChangeNotifier {
         });
       room.addListener(_notify);
     }
-    await room.connect(url, token);
+    // The SDK's 10 s default is tight for slow mobile networks and older phones.
+    await room.connect(url, token, connectOptions: const ConnectOptions(timeouts: _timeouts));
     _setState(LiveState.connected);
     await loadComments();
   }

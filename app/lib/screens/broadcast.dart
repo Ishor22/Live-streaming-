@@ -434,6 +434,19 @@ class _BroadcastScreenState extends State<BroadcastScreen> with WidgetsBindingOb
           fit: StackFit.expand,
           children: [
             _preview(),
+            // Keeps controls and the status bar readable over a bright picture.
+            const IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x99000000), Colors.transparent, Colors.transparent, Color(0x99000000)],
+                    stops: [0, .2, .6, 1],
+                  ),
+                ),
+              ),
+            ),
             SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),

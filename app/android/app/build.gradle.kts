@@ -14,7 +14,8 @@ val keyProperties = Properties().apply {
 
 android {
     namespace = "app.livestream.livestream"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler needs API 37 to compile; targetSdk still follows Flutter.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

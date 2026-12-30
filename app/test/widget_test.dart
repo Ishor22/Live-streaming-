@@ -85,6 +85,17 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('a failed join offers a Reconnect button that really can be tapped', (tester) async {
+    final calls = <String>[];
+    await open(tester, at: '/live/2', calls: calls);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.text('Video is down'), findsOneWidget);
+    await tester.tap(find.text('Reconnect'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(calls.where((c) => c == 'POST /streams/2/token'), hasLength(2));
+    await close(tester);
+  });
+
   for (final size in const [Size(320, 568), Size(360, 780), Size(800, 1280)]) {
     testWidgets('main screens lay out without overflow at ${size.width}x${size.height}', (tester) async {
       tester.view.physicalSize = size;

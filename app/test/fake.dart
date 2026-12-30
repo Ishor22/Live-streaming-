@@ -87,6 +87,12 @@ ApiClient fakeApi({TokenStore? tokens, List<String>? calls}) {
       });
     }
     if (path == '/streams/1') return json({'stream': streams.first, 'isFollowing': false, 'liked': false});
+    if (path == '/streams/2') return json({'stream': streams[1], 'isFollowing': false, 'liked': false});
+    if (path == '/streams/2/token') {
+      return json({
+        'error': {'code': 'server_error', 'message': 'Video is down'},
+      }, 500);
+    }
     if (path == '/streams/1/token') return Completer<http.Response>().future; // stays on "Joining"
     return json({
       'error': {'code': 'not_found', 'message': 'Not found'},

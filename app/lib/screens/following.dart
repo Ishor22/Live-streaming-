@@ -69,7 +69,7 @@ class FollowingScreen extends StatelessWidget {
                                   UserTile(
                                     u,
                                     ring: u.isLive ? AppColors.live : null,
-                                    subtitle: u.isLive ? '${compactCount(u.liveViewers)} viewers' : 'Offline',
+                                    subtitle: u.isLive ? viewerLabel(u.liveViewers) : 'Offline',
                                     trailing: u.isLive
                                         ? GestureDetector(
                                             onTap: () => context.push('/live/${u.liveStreamId}'),

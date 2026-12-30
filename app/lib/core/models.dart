@@ -64,3 +64,5 @@ String compactCount(int n) {
   if (n < 999950) return short(n / 1000, 'K');
   return short(n / 1000000, 'M');
 }
+
+String viewerLabel(int n) => '${compactCount(n)} ${n == 1 ? 'viewer' : 'viewers'}';

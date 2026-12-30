@@ -42,7 +42,8 @@ Create a Resend account, verify your sending domain, set `RESEND_API_KEY` and
    ```
 3. Create `app/android/key.properties` (see ENVIRONMENT.md).
 4. Set the version in `app/pubspec.yaml`, then run `scripts/build-android.sh`.
-   `dist/` receives the APK and the AAB.
+   `dist/` receives the APK and the AAB. The app compiles against
+   Android SDK Platform 37, which Gradle downloads if the SDK licences are accepted.
 
 ## 7. Before publishing on Google Play
 - Have the Terms and Privacy pages (`backend/src/app/terms`, `privacy`) completed

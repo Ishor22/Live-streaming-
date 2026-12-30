@@ -61,7 +61,8 @@ class _WatchScreenState extends State<WatchScreen> {
       if (!mounted) return;
       if (e.code == 'stream_ended') return setState(_live.setEnded);
       setState(() => _error = e.message);
-    } catch (_) {
+    } catch (e) {
+      debugPrint('join failed: $e');
       if (mounted) setState(() => _error = 'Could not connect to the video. Check your connection.');
     }
   }
@@ -194,19 +195,27 @@ class _WatchScreenState extends State<WatchScreen> {
               ),
             ),
             SafeArea(child: _overlay()),
+            // Above the overlay, or the comment list would swallow taps on the button.
+            if (_problem case final problem?)
+              StateMessage(icon: Icons.wifi_off_rounded, title: problem, action: 'Reconnect', onAction: _retry),
           ],
         );
       },
     ),
   );
 
+  /// Set when there is no video to show and the user can do something about it.
+  /// Video wins over an earlier error: the SDK can still connect on its own
+  /// retry after the first attempt timed out.
+  String? get _problem {
+    if (_live.hostVideo != null) return null;
+    return _error ?? (_live.state == LiveState.disconnected ? 'You lost the connection.' : null);
+  }
+
   Widget _video() {
-    final problem = _error ?? (_live.state == LiveState.disconnected ? 'You lost the connection.' : null);
-    if (problem != null) {
-      return StateMessage(icon: Icons.wifi_off_rounded, title: problem, action: 'Reconnect', onAction: _retry);
-    }
     final track = _live.hostVideo;
     if (track != null) return VideoTrackRenderer(track, fit: VideoViewFit.cover);
+    if (_problem != null) return const SizedBox.shrink();
     final waiting = _live.state == LiveState.connected;
     return Center(
       child: Column(
@@ -245,7 +254,7 @@ class _WatchScreenState extends State<WatchScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
-                      Text('${compactCount(viewers)} viewers', style: const TextStyle(fontSize: 12.5)),
+                      Text(viewerLabel(viewers), style: const TextStyle(fontSize: 12.5)),
                     ],
                   ),
                 ),

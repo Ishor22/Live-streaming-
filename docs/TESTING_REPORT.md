@@ -6,8 +6,9 @@
 | Backend type check and production build | Pass |
 | Backend integration tests | 16 of 16 pass |
 | Flutter analysis | No issues (SDK Material deprecation notices suppressed) |
-| Flutter tests | 12 pass |
-| Android APK / AAB | **Not built yet** |
+| Flutter tests | 13 pass, 1 skipped (screenshot rendering) |
+| Android release APK / AAB | Build succeeds; debug-signed, placeholder server address |
+| End-to-end run on an Android emulator | Main flows pass, see below |
 | Testing on real Android devices | **Not done** |
 
 ## Backend integration tests
@@ -35,14 +36,40 @@ registration validation, and layout without overflow at 320×568, 360×780 and
 Bugs found and fixed: the login page reappeared after signing in from another
 page, and login and registration footers overflowed on narrow screens.
 
+## Emulator run
+Android 11 x86_64 emulator without hardware acceleration, against the local
+backend, PostgreSQL and LiveKit server. It used a test build that allows plain
+HTTP and points at the local machine.
+
+Passed:
+- A release build launches; home lists a live stream.
+- A `livestream://live/<id>` link opens the stream.
+- A guest receives and sees live video, the viewer count and a new comment.
+- Tapping the comment box as a guest opens Login; after signing in the app
+  returns to the same stream with commenting enabled.
+- Go Live: virtual camera preview, title, start, thumbnail upload, viewer count
+  and timer; End Live asks for confirmation and the server marks the stream ended.
+
+In 20 seconds a second client received audio normally from the emulator host, but
+only 5 video frames at 180x320. Software video encoding in the emulator is the
+likely cause, but that is not established. **Check video smoothness on a real
+phone first.**
+
+Camera and microphone permissions were granted from the command line, so the
+permission dialogs were not exercised. Flip and Mic were shown but not verified.
+
+Bugs found and fixed: the Reconnect button after a failed join could not be
+tapped; a stale error could hide video that had arrived; LiveKit's default
+10-second timeouts were too short for a slow device (now 25 seconds); "1 viewers".
+The shading behind the broadcast controls was added after this run and has not
+been seen on a device or emulator.
+
 ## Not tested
 These need a device or your service accounts:
-- APK/AAB compilation and release signing
-- Camera and microphone capture, permissions dialogs, camera switching
-- Video rendering, audio routing, speaker and Bluetooth
-- Thumbnail capture from the camera
+- Release signing with your own key
+- Real camera and microphone, permission dialogs, camera switching, mute
+- Audio playback, speaker and Bluetooth
 - Backgrounding, network switching, calls arriving during a broadcast
-- Shared links opening the app
 - Push delivery through Firebase; real reset email
 - LiveKit Cloud, Neon and Vercel
 - Battery, memory and data use; many concurrent viewers
